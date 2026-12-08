@@ -58,14 +58,14 @@ select{font:inherit;font-size:16px;background:var(--bg2);color:var(--ink);border
 .stage{display:grid;grid-template-columns:minmax(0,1fr);border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg2)}
 .fig{position:relative;min-height:340px}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-#mapfig{height:clamp(460px,68vh,720px);background:#000000;cursor:grab;touch-action:pan-y}
+#mapfig{height:clamp(380px,58vh,600px);background:#000000;cursor:grab;touch-action:pan-y}
 #fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:15px}
 #panel{border-top:1px solid var(--line);padding:20px 22px 14px}
 .pgrid{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:16px 44px;align-items:start}
 .pgrid h4{margin-top:0}
 @media(max-width:760px){.pgrid{grid-template-columns:minmax(0,1fr)}.bars{columns:1}}
-@media(max-width:900px){#mapfig{height:clamp(380px,62vh,520px)}}
+@media(max-width:900px){#mapfig{height:clamp(320px,55vh,460px)}}
 .tip{position:absolute;left:0;top:0;pointer-events:none;background:#05060799;backdrop-filter:blur(6px);border:1px solid var(--edge);border-radius:6px;padding:8px 10px;font-size:14px;line-height:1.4;max-width:270px;opacity:0;transition:opacity .12s;z-index:5}
 .tip span{color:var(--mute)}
 .cty{fill:var(--land);stroke:#26313b;stroke-width:.6px;vector-effect:non-scaling-stroke}
@@ -428,7 +428,7 @@ const col=d3.scaleLinear().domain([-1,0,1]).range(['#B84B48','#7d838b','#5E98B8'
 const shade=d3.interpolateLab('#1a2e2e','#5C8987');
 const tint=d3.scaleLinear().domain([-1,0,1]).range(['#E08380','#aab1b9','#8DBCD6']).interpolate(d3.interpolateLab).clamp(true);
 const sc=v=>`<span style="color:${tint(v)}">${fmt(v)}</span>`;
-let D=null,firms=[],byId=new Map(),isoCC=new Map(),cur=null,proj=null,W=0,H=0,T=d3.zoomIdentity,counts=new Map();
+let landFC=null,D=null,firms=[],byId=new Map(),isoCC=new Map(),cur=null,proj=null,W=0,H=0,T=d3.zoomIdentity,counts=new Map();
 
 const svg=d3.select('#svg');
 const defs=svg.append('defs');
@@ -451,7 +451,7 @@ const pt=(lon,lat)=>T.apply(proj([lon,lat]));
 
 function layout(){
   const el=$('#mapfig');W=el.clientWidth;H=el.clientHeight;if(!W||!H)return false;
-  proj=d3.geoNaturalEarth1().fitExtent([[12,12],[W-12,H-12]],{type:'MultiPoint',coordinates:[[-100,-33],[150,-33],[-100,64],[150,64],[15,70],[15,-35]]});
+  proj=d3.geoNaturalEarth1().fitExtent([[10,10],[W-10,H-10]],landFC||{type:'Sphere'});
   gC.selectAll('path').attr('d',d3.geoPath(proj));
   dpr=Math.min(2,window.devicePixelRatio||1);fx.width=Math.round(W*dpr);fx.height=Math.round(H*dpr);
   return true;
@@ -682,6 +682,7 @@ Promise.all([getJSON('gleam_data.json',n=>{got[0]=n;upd()}),getJSON('world-50m.j
   isoCC=new Map(Object.entries(d.countries).map(([k,v])=>[v.iso,k]));
   for(const f of firms){const ds=d.docs.filter(x=>x.f===f.id);counts.set(f.id,{n:ds.length,o:new Set(ds.map(x=>x.src)).size})}
   const feats=topojson.feature(w,w.objects.countries).features.filter(f=>f.id!=='010');
+  landFC={type:'FeatureCollection',features:feats};
   gC.append('path').attr('class','sphere').datum({type:'Sphere'});gC.append('path').attr('class','grat').datum(d3.geoGraticule10());
   defs.selectAll('radialGradient.h').data(firms).join('radialGradient').attr('class','h').attr('id',f=>'h-'+f.id).html('<stop offset="0" stop-opacity=".55"/><stop offset=".45" stop-opacity=".18"/><stop offset="1" stop-opacity="0"/>');
   gC.selectAll('path.cty').data(feats).join('path').attr('class','cty')
