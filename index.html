@@ -14,7 +14,7 @@
    COLOUR near-black ground, light ink; 驼砂 damaging, 竹月 favourable, grey neutral; 黄琉璃 only for Watch; 灰绿 for outlet countries
    TYPE Schibsted Grotesk throughout, tabular figures
    LAYOUT title and key figures across the top, map full width with a side panel; phone: title, figures, map, panel */
-:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#07090c;--bg2:#0e1217;--line:#1d242c;--edge:#2b353f;--land:#141b22;--ink:#e6ecf1;--txt:#c2cad2;--mute:#8f99a4;--faint:#6b747e;--neg:#B84B48;--pos:#5E98B8;--mid:#7d838b;--watch:#E2AF45;--seq:#5C8987;--sky:#9cc6de;--sea:#8fbab8;--ochre:#dda085;--wis:#b3acc4;--gold:#E2AF45}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#000000;--bg2:#0b0b0b;--line:#1d242c;--edge:#2b353f;--land:#141b22;--ink:#e6ecf1;--txt:#c2cad2;--mute:#8f99a4;--faint:#6b747e;--neg:#B84B48;--pos:#5E98B8;--mid:#7d838b;--watch:#E2AF45;--seq:#5C8987;--sky:#9cc6de;--sea:#8fbab8;--ochre:#dda085;--wis:#b3acc4;--gold:#E2AF45}
 .grad{color:#ffffff}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;background:var(--bg)}
@@ -58,7 +58,7 @@ select{font:inherit;font-size:16px;background:var(--bg2);color:var(--ink);border
 .stage{display:grid;grid-template-columns:minmax(0,1fr) 340px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg2)}
 .fig{position:relative;min-height:340px}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-#mapfig{height:clamp(440px,62vh,660px);background:radial-gradient(ellipse 75% 70% at 55% 42%,#0f2733 0%,#0a161d 45%,#05070a 100%);cursor:grab;touch-action:pan-y}
+#mapfig{height:clamp(440px,62vh,660px);background:#000000;cursor:grab;touch-action:pan-y}
 #fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:15px}
 #panel{border-left:1px solid var(--line);padding:18px 18px 8px;overflow-y:auto;max-height:clamp(440px,62vh,660px)}
@@ -72,7 +72,7 @@ select{font:inherit;font-size:16px;background:var(--bg2);color:var(--ink);border
 .base{fill:none;opacity:.13;stroke-linecap:round}
 .core{fill:none;opacity:.5}
 @keyframes flow{to{stroke-dashoffset:-9}}
-.anc{fill:var(--sea);stroke:#05070a;stroke-width:1.2px}
+.anc{fill:var(--sea);stroke:#000000;stroke-width:1.2px}
 .halo{pointer-events:none}
 .firm{cursor:pointer}
 .firm.dim{opacity:.35}
