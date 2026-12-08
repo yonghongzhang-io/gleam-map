@@ -55,14 +55,17 @@ button:focus-visible,select:focus-visible,a:focus-visible,tr:focus-visible,.firm
 select{font:inherit;font-size:16px;background:var(--bg2);color:var(--ink);border:1px solid var(--edge);border-radius:8px;min-height:44px;padding:0 10px;max-width:100%}
 .btn{all:unset;cursor:pointer;min-height:42px;padding:0 14px;border:1px solid var(--edge);border-radius:8px;font-size:15px;color:var(--mute);display:inline-flex;align-items:center}
 .btn:hover{color:var(--ink)}
-.stage{display:grid;grid-template-columns:minmax(0,1fr) 340px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg2)}
+.stage{display:grid;grid-template-columns:minmax(0,1fr);border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg2)}
 .fig{position:relative;min-height:340px}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-#mapfig{height:clamp(440px,62vh,660px);background:#000000;cursor:grab;touch-action:pan-y}
+#mapfig{height:clamp(460px,68vh,720px);background:#000000;cursor:grab;touch-action:pan-y}
 #fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:15px}
-#panel{border-left:1px solid var(--line);padding:18px 18px 8px;overflow-y:auto;max-height:clamp(440px,62vh,660px)}
-@media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}#panel{border-left:0;border-top:1px solid var(--line);max-height:none}#mapfig{height:clamp(380px,62vh,520px)}}
+#panel{border-top:1px solid var(--line);padding:20px 22px 14px}
+.pgrid{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:16px 44px;align-items:start}
+.pgrid h4{margin-top:0}
+@media(max-width:760px){.pgrid{grid-template-columns:minmax(0,1fr)}.bars{columns:1}}
+@media(max-width:900px){#mapfig{height:clamp(380px,62vh,520px)}}
 .tip{position:absolute;left:0;top:0;pointer-events:none;background:#05060799;backdrop-filter:blur(6px);border:1px solid var(--edge);border-radius:6px;padding:8px 10px;font-size:14px;line-height:1.4;max-width:270px;opacity:0;transition:opacity .12s;z-index:5}
 .tip span{color:var(--mute)}
 .cty{fill:var(--land);stroke:#26313b;stroke-width:.6px;vector-effect:non-scaling-stroke}
@@ -87,8 +90,8 @@ svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:ro
 .sw.thin{background:transparent;box-shadow:inset 0 0 0 2px var(--pos)}
 .sw.none{background:transparent;border:2px dashed var(--faint)}
 .sw.sq{border-radius:2px;background:var(--seq)}
-.bars{margin:10px 0 12px}
-.br{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 2.4em;gap:10px;align-items:center;font-size:14px;padding:3px 0}
+.bars{margin:4px 0 6px;columns:2;column-gap:44px}
+.br{break-inside:avoid;display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 2.4em;gap:10px;align-items:center;font-size:14px;padding:3px 0}
 .br b{text-align:right;font-variant-numeric:tabular-nums;font-weight:500}
 .tr{height:8px;background:var(--line);border-radius:2px}
 .tr i{display:block;height:100%;background:var(--seq);border-radius:0 3px 3px 0}
@@ -98,7 +101,7 @@ svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:ro
 .mini th,.mini td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
 .mini th{color:var(--mute);font-weight:500}
 .note{font-size:14px;color:var(--mute)}
-.arts{list-style:none;margin:0 0 10px;padding:0;font-size:14px}
+.arts{list-style:none;margin:0 0 10px;padding:0;font-size:14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));column-gap:28px}
 .arts li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:8px 0;border-bottom:1px solid var(--line)}
 .arts a{overflow-wrap:anywhere}
 .arts .lg{color:var(--faint);text-align:right}
@@ -607,20 +610,20 @@ function panel(){
   const el=$('#panel');
   if(!st.sel){
     const rows=[...cur.byC].filter(([k])=>k!=='?').sort((a,b)=>b[1].n-a[1].n).slice(0,10),max=d3.max(rows,r=>r[1].n)||1;
-    el.innerHTML=`<h3>Where the relevant articles came from</h3><p class="sub">${cur.rel.length} articles relevant to ${st.p==='A'?'E, S or G':PN[st.p]+' conduct'}, all firms, by the outlet’s country.</p>
-      <div class="bars">${rows.map(([k,v])=>`<div class="br"><span>${esc(D.countries[k].name)}</span><span class="tr"><i style="width:${(100*v.n/max).toFixed(1)}%"></i></span><b>${v.n}</b></div>`).join('')}</div>
-      <p class="sub">Pick a firm on the map or in the Firm list to see its readings and every article behind them.</p>`;
+    el.innerHTML=`<div class="pgrid"><div><h3>Where the relevant articles came from</h3><p class="sub">${cur.rel.length} articles relevant to ${st.p==='A'?'E, S or G':PN[st.p]+' conduct'}, all firms, by the outlet’s country.</p>
+      <p class="sub">Pick a firm on the map or in the Firm list to see its readings and every article behind them here.</p></div>
+      <div class="bars">${rows.map(([k,v])=>`<div class="br"><span>${esc(D.countries[k].name)}</span><span class="tr"><i style="width:${(100*v.n/max).toFixed(1)}%"></i></span><b>${v.n}</b></div>`).join('')}</div></div>`;
     return;
   }
   const f=byId.get(st.sel),C=f.cells,fy=['rE','rS','rG'].map(k=>C[k]&&C[k].fy).find(Boolean);
   const docs=D.docs.filter(d=>d.f===f.id).map(d=>({d,s:docScore(d,st.p)})).sort((a,b)=>(b.s!=null)-(a.s!=null)||(a.s??0)-(b.s??0));
   const link=d=>/^https?:\/\//.test(d.u)?`<a href="${esc(d.u)}" target="_blank" rel="noopener noreferrer">${esc(d.src)}</a>`:esc(d.src);
-  el.innerHTML=`<button class="back" id="back">← All firms</button><h3>${esc(f.name)}</h3><p class="sub">${esc(f.city)}, ${esc(D.countries[f.cc].name)}</p>
+  el.innerHTML=`<div class="pgrid"><div><button class="back" id="back">← All firms</button><h3>${esc(f.name)}</h3><p class="sub">${esc(f.city)}, ${esc(D.countries[f.cc].name)}</p>
     <table class="mini"><thead><tr><th></th><th>News</th><th>Reports${fy?' FY'+esc(fy):''}</th></tr></thead><tbody>
     ${['E','S','G'].map(k=>`<tr><th>${k}</th><td>${dotHTML(C['n'+k])}</td><td>${dotHTML(C['r'+k])}</td></tr>`).join('')}</tbody></table>
-    ${f.id==='EU08'?'<p class="note">Environmental news is on Watch after the five checks; social and governance news are Insufficient. <a href="#case">See the case</a></p>':''}
-    <h4>${docs.length} article${docs.length===1?'':'s'} scored</h4>
-    <ul class="arts">${docs.map(({d,s})=>`<li class="${s==null?'off':''}">${link(d)}<span class="lg">${esc(d.lang)}</span><span class="chips">${['E','S','G'].filter(k=>d.p[k]&&d.p[k][0]===1&&d.p[k][1]!=null).map(k=>`<span class="chip" style="--c:${col(d.p[k][1])}">${k} ${sc(d.p[k][1])}</span>`).join('')||'<span class="nr">not relevant to any pillar</span>'}</span></li>`).join('')}</ul>`;
+    ${f.id==='EU08'?'<p class="note">Environmental news is on Watch after the five checks; social and governance news are Insufficient. <a href="#case">See the case</a></p>':''}</div>
+    <div><h4>${docs.length} article${docs.length===1?'':'s'} scored</h4>
+    <ul class="arts">${docs.map(({d,s})=>`<li class="${s==null?'off':''}">${link(d)}<span class="lg">${esc(d.lang)}</span><span class="chips">${['E','S','G'].filter(k=>d.p[k]&&d.p[k][0]===1&&d.p[k][1]!=null).map(k=>`<span class="chip" style="--c:${col(d.p[k][1])}">${k} ${sc(d.p[k][1])}</span>`).join('')||'<span class="nr">not relevant to any pillar</span>'}</span></li>`).join('')}</ul></div></div>`;
   $('#back').onclick=()=>select(null);
 }
 function select(id){
