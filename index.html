@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GLEAM project site</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE research project site at night: precise, calm, every number traceable
+   IDEA a newsroom monitoring wall: where each firm's coverage comes from and how it reads
+   PICTURE dark world map, firms at head offices, articles flowing in from outlet countries, coloured by tone
+   COLOUR near-black ground, light ink; 驼砂 damaging, 竹月 favourable, grey neutral; 黄琉璃 only for Watch; 灰绿 for outlet countries
+   TYPE Schibsted Grotesk throughout, tabular figures
+   LAYOUT title and key figures across the top, map full width with a side panel; phone: title, figures, map, panel */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#07090c;--bg2:#0e1217;--line:#1d242c;--edge:#2b353f;--land:#141b22;--ink:#e6ecf1;--txt:#c2cad2;--mute:#8f99a4;--faint:#6b747e;--neg:#B84B48;--pos:#5E98B8;--mid:#7d838b;--watch:#E2AF45;--seq:#5C8987;--sky:#9cc6de;--sea:#8fbab8;--ochre:#dda085;--wis:#b3acc4;--gold:#E2AF45}
+.grad{color:#ffffff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.55 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--sky);text-decoration-color:color-mix(in srgb,var(--sky) 40%,transparent);text-underline-offset:3px}
+a:hover{text-decoration-color:var(--ink)}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));border-top:1px solid var(--line)}
+.in{max-width:1240px;margin:0 auto}
+header.top{display:flex;align-items:center;gap:20px;padding:8px max(5vw,16px);background:var(--bg);border-bottom:1px solid var(--line)}
+@media(min-width:900px){header.top{position:sticky;top:0;z-index:30}}
+.mark{font-weight:800;font-size:21px;text-decoration:none;letter-spacing:-.01em;flex:none}
+nav{display:flex;gap:2px;overflow-x:auto}
+nav a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:6px;text-decoration:none;color:var(--mute);font-size:15px}
+nav a:hover{color:var(--sky);background:var(--bg2)}
+.draft{margin:0;font-size:13px;color:var(--mute);padding:8px max(5vw,16px);background:var(--bg2);border-bottom:1px solid var(--line)}
+h1{font-size:clamp(32px,4.3vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(28px,3.1vw,38px);line-height:1.08;letter-spacing:-.02em;margin:0;font-weight:800;text-wrap:balance;max-width:30ch;color:var(--sky)}
+h3{font-size:19px;line-height:1.25;margin:0 0 6px;font-weight:700;color:var(--ochre)}
+h4{font-size:16px;margin:18px 0 6px;font-weight:700;color:var(--ochre)}
+p{margin:0 0 12px}
+.lead{font-size:17px;color:var(--txt);max-width:66ch;margin:14px 0 0}
+.sub{font-size:14px;color:var(--mute)}
+.hero{border-top:0}
+.head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:16px 20px;margin:0}
+.figs div{display:flex;flex-direction:column-reverse;border-top:1px solid var(--edge);padding-top:8px}
+.figs dt{font-size:14px;color:var(--mute)}
+.figs dd{margin:0;font-size:clamp(26px,2.5vw,34px);line-height:1.1;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.figs div:nth-child(1) dd{color:var(--sky)}.figs div:nth-child(2) dd{color:var(--sea)}.figs div:nth-child(3) dd{color:var(--gold)}.figs div:nth-child(4) dd{color:var(--ochre)}.figs div:nth-child(5) dd{color:var(--wis)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:28px 0 12px}
+.ctl label,.lab{font-size:14px;color:var(--mute);margin-right:8px}
+.seg{display:inline-flex;border:1px solid var(--edge);border-radius:8px;overflow:hidden;vertical-align:middle}
+.seg button{all:unset;cursor:pointer;min-height:42px;padding:0 14px;display:inline-flex;align-items:center;font-size:15px;color:var(--mute)}
+.seg button+button{border-left:1px solid var(--edge)}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--sky);color:#07090c;font-weight:700}
+button:focus-visible,select:focus-visible,a:focus-visible,tr:focus-visible,.firm:focus-visible{outline:2px solid var(--pos);outline-offset:2px}
+select{font:inherit;font-size:16px;background:var(--bg2);color:var(--ink);border:1px solid var(--edge);border-radius:8px;min-height:44px;padding:0 10px;max-width:100%}
+.btn{all:unset;cursor:pointer;min-height:42px;padding:0 14px;border:1px solid var(--edge);border-radius:8px;font-size:15px;color:var(--mute);display:inline-flex;align-items:center}
+.btn:hover{color:var(--ink)}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 340px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg2)}
+.fig{position:relative;min-height:340px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#mapfig{height:clamp(440px,62vh,660px);background:radial-gradient(ellipse 75% 70% at 55% 42%,#0f2733 0%,#0a161d 45%,#05070a 100%);cursor:grab;touch-action:pan-y}
+#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:15px}
+#panel{border-left:1px solid var(--line);padding:18px 18px 8px;overflow-y:auto;max-height:clamp(440px,62vh,660px)}
+@media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}#panel{border-left:0;border-top:1px solid var(--line);max-height:none}#mapfig{height:clamp(380px,62vh,520px)}}
+.tip{position:absolute;left:0;top:0;pointer-events:none;background:#05060799;backdrop-filter:blur(6px);border:1px solid var(--edge);border-radius:6px;padding:8px 10px;font-size:14px;line-height:1.4;max-width:270px;opacity:0;transition:opacity .12s;z-index:5}
+.tip span{color:var(--mute)}
+.cty{fill:var(--land);stroke:#26313b;stroke-width:.6px;vector-effect:non-scaling-stroke}
+.cty.hot{stroke:#7fc0ba;stroke-width:.9px}
+.sphere{fill:none;stroke:none}
+.grat{fill:none;stroke:#15232c;stroke-width:.6px;vector-effect:non-scaling-stroke}
+.base{fill:none;opacity:.13;stroke-linecap:round}
+.core{fill:none;opacity:.5}
+@keyframes flow{to{stroke-dashoffset:-9}}
+.anc{fill:var(--sea);stroke:#05070a;stroke-width:1.2px}
+.halo{pointer-events:none}
+.firm{cursor:pointer}
+.firm.dim{opacity:.35}
+.firm .lead{stroke:var(--faint);stroke-width:1px}
+.firm .ring{fill:none;stroke:var(--ink);stroke-width:2px}
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.lbl{font-size:13px;fill:var(--ink);pointer-events:none;font-weight:500}
+.legend{display:flex;flex-wrap:wrap;gap:10px 26px;font-size:14px;color:var(--mute);margin-top:12px;align-items:center}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.ramp{width:120px;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--neg),var(--mid),var(--pos));background:linear-gradient(90deg in oklab,var(--neg),var(--mid),var(--pos))}
+.sw{width:12px;height:12px;border-radius:50%;background:var(--pos);flex:none}
+.sw.thin{background:transparent;box-shadow:inset 0 0 0 2px var(--pos)}
+.sw.none{background:transparent;border:2px dashed var(--faint)}
+.sw.sq{border-radius:2px;background:var(--seq)}
+.bars{margin:10px 0 12px}
+.br{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 2.4em;gap:10px;align-items:center;font-size:14px;padding:3px 0}
+.br b{text-align:right;font-variant-numeric:tabular-nums;font-weight:500}
+.tr{height:8px;background:var(--line);border-radius:2px}
+.tr i{display:block;height:100%;background:var(--seq);border-radius:0 3px 3px 0}
+.back{all:unset;cursor:pointer;font-size:14px;color:var(--mute);min-height:36px;display:inline-flex;align-items:center;margin-bottom:6px}
+.back:hover{color:var(--ink)}
+.mini{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0 10px}
+.mini th,.mini td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.mini th{color:var(--mute);font-weight:500}
+.note{font-size:14px;color:var(--mute)}
+.arts{list-style:none;margin:0 0 10px;padding:0;font-size:14px}
+.arts li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.arts a{overflow-wrap:anywhere}
+.arts .lg{color:var(--faint);text-align:right}
+.arts .chips{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap}
+.arts li.off a{color:var(--mute)}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.chip::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c)}
+.nr{font-size:13px;color:var(--faint)}
+.v{display:inline-flex;align-items:center;gap:7px;font-variant-numeric:tabular-nums}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--c);flex:none}
+.dot.thin{background:transparent;box-shadow:inset 0 0 0 2px var(--c)}
+.n{color:var(--faint);font-size:13px}
+.gap{color:var(--faint)}
+.tag{display:inline-block;font-size:12px;font-weight:700;line-height:1.5;padding:0 7px;border-radius:4px;color:#17130a;background:var(--watch);vertical-align:middle}
+.tag.ins{background:transparent;color:var(--mute);box-shadow:inset 0 0 0 1px var(--edge)}
+.scroll{overflow-x:auto}
+.grid{border-collapse:collapse;width:100%;min-width:820px;font-variant-numeric:tabular-nums}
+.grid th{font-size:13px;color:var(--mute);font-weight:500;text-align:left;padding:8px 10px;border-bottom:1px solid var(--edge);white-space:nowrap}
+.grid th.g{border-bottom:1px solid var(--edge);color:var(--ink);font-weight:700;font-size:14px}
+.grid td{padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.grid td.sep,.grid th.sep{border-left:1px solid var(--edge)}
+.grid tbody td:first-child,.grid thead tr:first-child th:first-child{position:sticky;left:0;background:var(--bg);z-index:1}
+.grid tbody tr:hover td:first-child{background:var(--bg2)}
+.grid tbody tr{cursor:pointer}
+.grid tbody tr:hover{background:var(--bg2)}
+.fn{font-weight:700;color:var(--ink)}
+.cc{color:var(--faint);font-size:13px;margin-left:7px}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:end;margin-bottom:22px}
+.sec-head .lead{margin-top:10px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+@media(max-width:860px){.head,.cols,.sec-head{grid-template-columns:minmax(0,1fr)}}
+.checks{list-style:none;margin:0;padding:0}
+.checks li{display:grid;grid-template-columns:8.6em minmax(0,1fr) auto;gap:4px 16px;padding:13px 0;border-top:1px solid var(--line)}
+.checks li p{margin:0;color:var(--mute);font-size:15px;grid-area:1/2}
+.checks li b{grid-area:1/1;color:var(--sky)}
+.checks li .res{grid-area:1/3}
+.res{font-size:13px;font-weight:700;white-space:nowrap;border:1px solid var(--edge);border-radius:4px;padding:1px 8px;align-self:start}
+.res.open{border-color:var(--watch);color:var(--watch)}
+@media(max-width:600px){.checks li{grid-template-columns:minmax(0,1fr) auto}.checks li .res{grid-area:1/2}.checks li p{grid-area:2/1/3/3}}
+.verdict{display:flex;gap:14px;align-items:center;margin:18px 0 0;padding:14px 0;border-top:1px solid var(--edge);border-bottom:1px solid var(--edge)}
+.verdict .tag{font-size:15px;padding:2px 10px;flex:none}
+.gr{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+.gr .gl{color:var(--ink)}
+.gr .n{margin-left:8px}
+.gr.ex .gl{color:var(--mute)}
+.dots{display:flex;flex-wrap:wrap;gap:6px}
+.dots i{width:16px;height:16px;border-radius:50%;background:var(--c)}
+.dots i.x{background:transparent;box-shadow:inset 0 0 0 2px var(--c)}
+@media(max-width:600px){.gr{grid-template-columns:minmax(0,1fr)}}
+.figcap{font-size:13px;color:var(--mute);margin-top:10px}
+.sens .row{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr) 3.4em;gap:12px;align-items:center;padding:6px 0;font-size:14px}
+.sens .row b{text-align:right;font-weight:500;font-variant-numeric:tabular-nums}
+.track{position:relative;height:20px;border-right:1px dashed var(--edge)}
+.track::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px solid var(--line)}
+.track .mk{position:absolute;top:50%;width:14px;height:14px;border-radius:50%;transform:translate(-50%,-50%);background:var(--c,var(--neg))}
+.axis{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr) 3.4em;gap:12px;font-size:13px;color:var(--faint)}
+.axis div{display:flex;justify-content:space-between}
+@media(max-width:600px){.sens .row,.axis{grid-template-columns:minmax(0,8em) minmax(0,1fr) 3em}}
+table.plain{border-collapse:collapse;width:100%;font-size:15px}
+table.plain th{font-size:13px;color:var(--mute);font-weight:500;text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--edge)}
+table.plain td{padding:10px 10px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+table.plain td.nw{white-space:nowrap}
+.route{list-style:none;margin:26px 0 8px;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.route li{position:relative;padding:28px 16px 0 0}
+.route li::before{content:"";position:absolute;top:7px;left:0;right:0;height:3px;background:var(--seq)}
+.route li:last-child::before{right:auto;width:16px}
+.route li::after{content:"";position:absolute;top:0;left:0;width:17px;height:17px;background:var(--bg);border:3px solid var(--ink);border-radius:3px}
+.route li.hum::after{background:var(--ink)}
+.route b{display:block;font-size:16px;margin-bottom:2px;color:var(--sea)}
+.route span{display:block;font-size:14px;color:var(--mute)}
+@media(max-width:900px){.route{grid-template-columns:minmax(0,1fr)}.route li{padding:0 0 18px 34px}.route li::before{top:0;bottom:0;left:7px;right:auto;width:3px;height:auto}.route li:last-child::before{display:none}}
+.acc .row{display:grid;grid-template-columns:minmax(0,12.5em) minmax(0,1fr) 3em;gap:12px;align-items:center;padding:7px 0;font-size:14px}
+.acc .row b{text-align:right;font-weight:500;font-variant-numeric:tabular-nums}
+.bar{position:relative;height:12px;background:var(--line);border-radius:2px}
+.bar i{position:absolute;left:0;top:0;bottom:0;width:var(--w);background:var(--mute);border-radius:0 4px 4px 0}
+.bar i.ok{background:var(--ink)}
+.bar::after{content:"";position:absolute;left:70%;top:-6px;bottom:-6px;border-left:2px dashed var(--ink)}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:8px}
+.tiers div{border-top:1px solid var(--edge);padding-top:12px}
+.tiers p{font-size:15px;color:var(--mute)}
+@media(max-width:760px){.tiers{grid-template-columns:minmax(0,1fr)}}
+.lim{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.lim li{padding:14px 0;border-top:1px solid var(--line)}
+.lim b{display:block;color:var(--sky)}
+.lim span{color:var(--mute);font-size:15px}
+@media(max-width:760px){.lim{grid-template-columns:minmax(0,1fr)}}
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:20px 0 28px}
+.team div{border-top:1px solid var(--edge);padding-top:12px}
+.team b{color:var(--sky)}
+.team span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:760px){.team{grid-template-columns:minmax(0,1fr)}}
+footer{padding:28px max(5vw,16px) 40px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+@media(max-width:600px){table.stack thead{display:none}table.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}table.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}table.stack td::before{content:attr(data-l);color:var(--mute);font-size:13px;flex:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="mark grad" href="#map">GLEAM</a>
+  <nav aria-label="Sections"><a href="#map">Map</a><a href="#firms">Firms</a><a href="#case">TotalEnergies</a><a href="#method">Method</a><a href="#limits">Limits</a><a href="#team">Team</a></nav>
+</header>
+<p class="draft">Research prototype. Data: the GLEAM release of 16 July 2026. The TotalEnergies sensitivity figures are provisional until a co-author signs off the attribution and grouping decisions.</p>
+
+<section class="band hero" id="map">
+ <div class="in">
+  <div class="head">
+   <div>
+    <h1 class="grad">ESG news signals, checked for managers</h1>
+    <p class="lead">GLEAM scores how news portrays the environmental, social and governance conduct of 20 European and Japanese energy firms, one reading per firm and pillar. A reading is used only after five checks. In the July release, 17 of the 60 readings have enough coverage to read, and one has been through all five checks: TotalEnergies’ environmental news, now on Watch.</p>
+   </div>
+   <dl class="figs">
+    <div><dt>news articles scored</dt><dd>246</dd></div>
+    <div><dt>outlet domains</dt><dd>170</dd></div>
+    <div><dt>languages</dt><dd>16</dd></div>
+    <div><dt>firms with news</dt><dd>19 of 20</dd></div>
+    <div><dt>report excerpts, 11 firms</dt><dd>87</dd></div>
+   </dl>
+  </div>
+
+  <div class="ctl" id="ctl">
+   <div><span class="lab">Pillar</span><span class="seg" id="pillars"><button data-v="A" aria-pressed="true">All</button><button data-v="E" aria-pressed="false">Environmental</button><button data-v="S" aria-pressed="false">Social</button><button data-v="G" aria-pressed="false">Governance</button></span></div>
+   <div><span class="lab">View</span><span class="seg" id="views"><button data-v="world" aria-pressed="true">World</button><button data-v="europe" aria-pressed="false">Europe</button><button data-v="japan" aria-pressed="false">Japan</button></span></div>
+   <div><label for="firmsel">Firm</label><select id="firmsel"><option value="">All firms</option></select></div>
+   <button class="btn" id="motion" aria-pressed="false">Pause motion</button>
+  </div>
+
+  <div class="stage" id="stage">
+   <div class="fig" id="mapfig"><svg id="svg" role="img" aria-label="World map of the outlets that covered each firm, coloured by how the articles portray the firm"></svg><canvas id="fx" aria-hidden="true"></canvas><div id="load">Loading map data…</div><div class="tip" id="tip"></div></div>
+   <aside id="panel" aria-live="polite"><p class="sub">The panel fills once the data has loaded.</p></aside>
+  </div>
+  <div class="legend">
+   <span><span class="n">−1 damaging</span><span class="ramp"></span><span class="n">+1 favourable</span></span>
+   <span><span class="sw"></span>3 or more relevant articles</span>
+   <span><span class="sw thin"></span>fewer than 3: Insufficient</span>
+   <span><span class="sw none"></span>none: a gap</span>
+   <span><span class="sw sq"></span>country hosting the outlets</span>
+   <span id="unplaced"></span>
+  </div>
+  <p class="figcap">Firms sit at their head offices. Each moving light is one relevant article travelling from its outlet’s country to the firm, coloured by its score; rings pulse as articles arrive, including domestic coverage. Countries hosting the outlets are shaded. Outlet country comes from the web address (.es, .it, .co.uk) or, for .com sites, the outlet’s home market where it is well known. Drag to pan; use the view buttons to zoom.</p>
+ </div>
+</section>
+
+<section class="band" id="firms">
+ <div class="in">
+  <div class="sec-head">
+   <div>
+    <h2>Firm by firm, the news reading beside the firm’s own reports</h2>
+    <p class="lead">Each cell is an average from −1 (damaging) to +1 (favourable), with the number of relevant items beside it. A hollow dot means fewer than three items, so Check 1 marks it Insufficient. A dash means no relevant item: a gap, not a neutral reading. Click a row to see the firm on the map.</p>
+   </div>
+   <div><span class="lab">Sort</span><span class="seg" id="sorts"><button data-v="country" aria-pressed="true">Country</button><button data-v="e" aria-pressed="false">E news score</button><button data-v="cov" aria-pressed="false">Coverage</button></span></div>
+  </div>
+  <div class="scroll">
+   <table class="grid" id="grid">
+    <thead>
+     <tr><th rowspan="2">Firm</th><th colspan="3" class="g sep">News (July release)</th><th colspan="3" class="g sep">Own annual reports (latest year)</th><th rowspan="2" class="sep">Articles</th></tr>
+     <tr><th class="sep">Environmental</th><th>Social</th><th>Governance</th><th class="sep">Environmental</th><th>Social</th><th>Governance</th></tr>
+    </thead>
+    <tbody></tbody>
+   </table>
+  </div>
+  <p class="figcap">News: environmental and governance items from 1–16 July 2026; the social search reached back about three months. Reports: excerpts from European annual filings (fiscal 2024–2026), scored on 22 July 2026; their accuracy is untested. The two channels are kept apart and are not averaged.</p>
+ </div>
+</section>
+
+<section class="band" id="case">
+ <div class="in">
+  <div class="sec-head">
+   <div>
+    <h2>TotalEnergies: one lawsuit dominates, so the environmental signal stays on Watch</h2>
+    <p class="lead">Step 1 names the decision before reading the score: does the July environmental news about TotalEnergies warrant a factual check? It was prompted by a discrepancy between sources. Step 2 runs the five checks.</p>
+   </div>
+  </div>
+  <div class="cols">
+   <div>
+    <ol class="checks">
+     <li><b>1 Coverage</b><span class="res">Passes</span><p>15 relevant environmental articles from 14 outlets, mean −0.66, above the threshold of three. Governance: two neutral items. Social: none of 13 relevant. Both Insufficient.</p></li>
+     <li><b>2 Firm attribution</b><span class="res">Direction holds</span><p>An Oryx fund filing was misattributed; two Canadian pipeline items look unrelated. Without all three, 12 articles average −0.71.</p></li>
+     <li><b>3 Repeated stories</b><span class="res open">One event dominates</span><p>Nine headlines report one UK claim by Ugandan farmers over the East African Crude Oil Pipeline. Counting stories or events gives −0.67 to −0.57.</p></li>
+     <li><b>4 Score direction</b><span class="res open">Open</span><p>Direction agreement for environmental headlines was 0.68, below the 0.70 pass mark. A second reader has to review it.</p></li>
+     <li><b>5 Corroboration</b><span class="res open">Open</span><p>Reuters confirms the claim was filed; the allegations need the court documents. The firm’s own report excerpts read +0.46 to +0.64.</p></li>
+    </ol>
+    <div class="verdict"><span class="tag">Watch</span><span>Steps 3 and 4: one claim dominates and direction and corroboration remain open. The analyst logs the alert and sets a review date.</span></div>
+   </div>
+   <div>
+    <h3>15 relevant articles, by story</h3>
+    <div id="dots"></div>
+    <p class="figcap">Each dot is one article, coloured by its score. Hollow dots are the items removed in Check 2. Hover a dot for its outlet.</p>
+    <h3 style="margin-top:26px">The reading stays negative under every calculation</h3>
+    <div class="sens" id="sens">
+     <div class="row"><span>July release, 15 articles</span><div class="track"><i class="mk" data-m="-0.66"></i></div><b>−0.66</b></div>
+     <div class="row"><span>Exclude Oryx, 14 articles</span><div class="track"><i class="mk" data-m="-0.71"></i></div><b>−0.71</b></div>
+     <div class="row"><span>Also exclude two likely unrelated, 12</span><div class="track"><i class="mk" data-m="-0.71"></i></div><b>−0.71</b></div>
+     <div class="row"><span>Pool better-supported copies, 9 stories</span><div class="track"><i class="mk" data-m="-0.67"></i></div><b>−0.67</b></div>
+     <div class="row"><span>Also pool possible RFI copies, 7 stories</span><div class="track"><i class="mk" data-m="-0.63"></i></div><b>−0.63</b></div>
+     <div class="row"><span>Weight the three events equally</span><div class="track"><i class="mk" data-m="-0.57"></i></div><b>−0.57</b></div>
+     <div class="axis"><span></span><div><span>−1</span><span>−0.5</span><span>0</span></div><span></span></div>
+    </div>
+    <p class="figcap">Chapter Table B.1. All rows except the July release are provisional until a co-author signs off the attribution and grouping decisions.</p>
+   </div>
+  </div>
+
+  <h3 style="margin-top:40px">From signals to actions, reading of July 2026</h3>
+  <table class="plain stack">
+   <thead><tr><th>Signal</th><th>Tier</th><th>Action and owner</th></tr></thead>
+   <tbody>
+    <tr><td data-l="Signal">Environmental news, 1–16 July: −0.66 (15 articles, 14 outlets)</td><td data-l="Tier" class="nw"><span class="tag">Watch</span></td><td data-l="Action">Analyst logs the alert and sets a review date. Legal checks the filing and its procedural status. Communications prepares holding lines if needed.</td></tr>
+    <tr><td data-l="Signal">Governance news: two neutral items, one of them the Oryx filing</td><td data-l="Tier" class="nw"><span class="tag ins">Insufficient</span></td><td data-l="Action">Analyst records thin coverage and defers judgment from the aggregate.</td></tr>
+    <tr><td data-l="Signal">Social news: none of 13 articles relevant</td><td data-l="Tier" class="nw"><span class="tag ins">Insufficient</span></td><td data-l="Action">Analyst records the gap and widens the search where useful.</td></tr>
+    <tr><td data-l="Signal">Own reports (+0.46 to +0.64) against news (−0.66)</td><td data-l="Tier" class="nw"><span class="tag">Watch</span></td><td data-l="Action">Sustainability reporting checks the underlying disclosure and dates. Investor relations records questions that need supporting evidence.</td></tr>
+   </tbody>
+  </table>
+
+  <h3 style="margin-top:40px">The ratings disagree as well</h3>
+  <div>
+  <table class="plain stack">
+   <thead><tr><th>Provider</th><th>Scale</th><th>Rating</th><th>Position</th><th>As of</th></tr></thead>
+   <tbody>
+    <tr><td data-l="Provider">LSEG</td><td data-l="Scale">0 to 5</td><td data-l="Rating" class="nw">4.3</td><td data-l="Position">1st of 262 oil and gas firms</td><td data-l="As of" class="nw">3/26</td></tr>
+    <tr><td data-l="Provider">MSCI*</td><td data-l="Scale">CCC to AAA</td><td data-l="Rating" class="nw">AA</td><td data-l="Position">joint 1st of 7 oil majors</td><td data-l="As of" class="nw">3/26</td></tr>
+    <tr><td data-l="Provider">ISS ESG*</td><td data-l="Scale">D− to A+</td><td data-l="Rating" class="nw">B− (Prime)</td><td data-l="Position">joint 1st</td><td data-l="As of" class="nw">3/26</td></tr>
+    <tr><td data-l="Provider">Sustainalytics*</td><td data-l="Scale">risk score, lower is better</td><td data-l="Rating" class="nw">24.5 (medium)</td><td data-l="Position">1st</td><td data-l="As of" class="nw">3/26</td></tr>
+    <tr><td data-l="Provider">S&amp;P Global</td><td data-l="Scale">0 to 100</td><td data-l="Rating" class="nw">34, modelled</td><td data-l="Position">not given</td><td data-l="As of" class="nw">28/9/26</td></tr>
+    <tr><td data-l="Provider">CDP climate*</td><td data-l="Scale">D− to A</td><td data-l="Rating" class="nw">not requested</td><td data-l="Position">not given</td><td data-l="As of" class="nw">2025 cycle</td></tr>
+   </tbody>
+  </table>
+  </div>
+  <p class="figcap">Chapter Table 2, September 2026 case snapshot. *Values reported by the company. LSEG and S&amp;P Global values come from the providers’ pages. Provider scores have different purposes, scales and sources.</p>
+ </div>
+</section>
+
+<section class="band" id="method">
+ <div class="in">
+  <h2>How a reading is made, and how it is checked</h2>
+  <p class="lead">For each headline or report excerpt the model answers three questions. Is the text about the target firm? Does it materially concern the firm’s environmental, social or governance conduct? How does it portray the firm in each relevant pillar, from −1 to +1?</p>
+  <ol class="route">
+   <li><b>News search</b><span>GDELT index, fixed list of 20 firms, 1–16 July for E and G</span></li>
+   <li><b>Collection agent</b><span>Gathers articles, drops duplicate web addresses</span></li>
+   <li><b>Scoring</b><span>A large language model, one call per document</span></li>
+   <li><b>Saved verdicts</b><span>Model and instruction version kept with every score</span></li>
+   <li><b>Readings</b><span>Mean, spread, item and outlet counts, thin flag</span></li>
+   <li class="hum"><b>Evidence review</b><span>An analyst runs the five checks on a frozen copy</span></li>
+  </ol>
+  <div class="cols" style="margin-top:36px">
+   <div>
+    <h3>Accuracy so far, against a pass mark of 0.70</h3>
+    <div class="acc">
+     <div class="row"><span>Environmental relevance (F1)</span><div class="bar"><i class="ok" style="--w:85%"></i></div><b>0.85</b></div>
+     <div class="row"><span>Environmental direction</span><div class="bar"><i style="--w:68%"></i></div><b>0.68</b></div>
+     <div class="row"><span>Social relevance (F1)</span><div class="bar"><i style="--w:69%"></i></div><b>0.69</b></div>
+     <div class="row"><span>Social direction</span><div class="bar"><i class="ok" style="--w:70%"></i></div><b>0.70</b></div>
+    </div>
+    <p class="figcap">One coder, 113 English headlines; the dashed line is the pass mark. No pillar met both marks. Governance had only seven relevant headlines. Rewording the instructions moved social relevance F1 from 0.63 to 0.80.</p>
+   </div>
+   <div>
+    <h3>Firm attribution before release</h3>
+    <p class="note">An audit of 178 documents flagged all 32 wrong-firm cases and also dropped about one in seven right-firm documents. Attribution errors still reach the release: the TotalEnergies case found one.</p>
+    <h3 style="margin-top:22px">Cost</h3>
+    <p class="note">The token bill for the first news run was at least US$2.50 across the 19 firms with news. Review, labelling and staff time are not included.</p>
+   </div>
+  </div>
+  <h3 style="margin-top:36px">Three evidence tiers, each with an owner</h3>
+  <div class="tiers">
+   <div><h4><span class="tag ins">Insufficient</span></h4><p>Coverage is thin, or doubt about firm attribution prevents a reading. The analyst records the gap, defers judgment and widens the search where useful.</p></div>
+   <div><h4><span class="tag">Watch</span></h4><p>One event dominates, or the checks on repeated stories, direction or corroboration are open. The analyst logs the issue and agrees a review date with the relevant team.</p></div>
+   <div><h4><span class="tag ins">Review for action</span></h4><p>A corroborated, independent pattern across more than one period. Communications, legal, investor relations or sustainability reporting take it up; the risk committee handles material escalation.</p></div>
+  </div>
+  <p class="figcap">The tiers and thresholds are proposals that need calibration. A credible incident can warrant a factual review at any tier.</p>
+ </div>
+</section>
+
+<section class="band" id="limits">
+ <div class="in">
+  <h2>What GLEAM does not tell you</h2>
+  <ul class="lim" style="margin-top:20px">
+   <li><b>Portrayal, not performance</b><span>Scores describe how the sampled texts portray a firm. They do not measure ESG performance or stakeholder opinion.</span></li>
+   <li><b>A short, uneven window</b><span>One release, 1–16 July 2026 for E and G, with unequal exposure across firms and languages.</span></li>
+   <li><b>Headlines only</b><span>News scoring reads the headline, so context in the article body is missed.</span></li>
+   <li><b>One coder</b><span>Validation used one English-language coder; multilingual and report scoring are not yet validated.</span></li>
+   <li><b>Copies count twice</b><span>Duplicates are removed by web address only, so syndicated copies at other addresses each count.</span></li>
+   <li><b>Agents untested</b><span>The contribution of the agent architecture has not been measured.</span></li>
+  </ul>
+  <h3 style="margin-top:32px">Next steps</h3>
+  <p class="note" style="max-width:70ch">A co-author verifies the source ledger and signs the inclusion, attribution and grouping decisions. A second independent coder and a fixed set of test headlines measure agreement and drift. Repeated, comparable collection windows show whether alerts persist.</p>
+ </div>
+</section>
+
+<section class="band" id="team">
+ <div class="in">
+  <h2>Team and chapter</h2>
+  <div class="team">
+   <div><b>Yonghong Zhang</b><span>PhD candidate, Universidad Autónoma de Madrid</span></div>
+   <div><b>Isabel María Parra Oller</b><span>Universidad Autónoma de Madrid</span></div>
+   <div><b>Ricardo Correia</b><span>Universidad Autónoma de Madrid</span></div>
+  </div>
+  <div class="cols">
+   <div>
+    <h3>Chapter</h3>
+    <p class="note">“An AI model for constructing an ESG sentiment factor to support managerial strategy and practice”. Forthcoming in <i>Strategic Innovation for Sustainable Growth: Insights for Policy and Practice</i>, Palgrave Pivot.</p>
+    <h3 style="margin-top:18px">Talk</h3>
+    <p class="note">EIECS-CM workshop, 14 December 2026, online.</p>
+   </div>
+   <div>
+    <h3>Sources</h3>
+    <p class="note">News index: <a href="https://www.gdeltproject.org/" target="_blank" rel="noopener noreferrer">GDELT Project</a>. Reports: European single electronic format (ESEF) annual filings. Map outlines: Natural Earth, via world-atlas. Article links go to the original outlets; this site shows no article text.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<footer>GLEAM, Universidad Autónoma de Madrid. Research prototype; data from the release of 16 July 2026. Last updated 8 December 2026.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const MINUS='−';
+const fmt=v=>v==null?'–':(v>0.004?'+':v<-0.004?MINUS:'')+Math.abs(v).toFixed(2);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const PN={A:'all pillars',E:'environmental',S:'social',G:'governance'};
+const VIEWS={europe:[[-11,35],[28,61]],japan:[[129,31],[143,43]]};
+const st={p:'A',sel:null,view:'world',sort:'country'};
+const col=d3.scaleLinear().domain([-1,0,1]).range(['#B84B48','#7d838b','#5E98B8']).interpolate(d3.interpolateLab).clamp(true);
+const shade=d3.interpolateLab('#1a2e2e','#5C8987');
+const tint=d3.scaleLinear().domain([-1,0,1]).range(['#E08380','#aab1b9','#8DBCD6']).interpolate(d3.interpolateLab).clamp(true);
+const sc=v=>`<span style="color:${tint(v)}">${fmt(v)}</span>`;
+let D=null,firms=[],byId=new Map(),isoCC=new Map(),cur=null,proj=null,W=0,H=0,T=d3.zoomIdentity,counts=new Map();
+
+const svg=d3.select('#svg');
+const defs=svg.append('defs');
+defs.html('<radialGradient id="ocean" cx="55%" cy="38%" r="62%"><stop offset="0" stop-color="#0f2a36"/><stop offset=".55" stop-color="#0a141b"/><stop offset="1" stop-color="#05070a"/></radialGradient>');
+const gC=svg.append('g'),gArc=svg.append('g'),gAnc=svg.append('g'),gF=svg.append('g'),gL=svg.append('g');
+const zoom=d3.zoom().scaleExtent([1,16]).filter(e=>(e.type!=='wheel'||e.ctrlKey)&&!e.button&&(!e.touches||e.touches.length>1)).on('zoom',e=>{T=e.transform;gC.attr('transform',T);place()});
+svg.call(zoom);
+
+function docScore(d,p){
+  if(p==='A'){const v=['E','S','G'].map(k=>d.p[k]).filter(x=>x&&x[0]===1&&x[1]!=null).map(x=>x[1]);return v.length?d3.mean(v):null}
+  const x=d.p[p];return x&&x[0]===1&&x[1]!=null?x[1]:null;
+}
+const cellOf=(f,p)=>f.cells[p==='A'?'nA':'n'+p]||null;
+function dotHTML(c,extra=''){
+  if(!c||!c.n)return '<span class="gap">–</span>'+extra;
+  return `<span class="v"><span class="dot${c.n<3?' thin':''}" style="--c:${col(c.m)}"></span>${sc(c.m)}<span class="n">${c.n}</span></span>${extra}`;
+}
+function pressed(sel,v){document.querySelectorAll(sel+' button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)))}
+const pt=(lon,lat)=>T.apply(proj([lon,lat]));
+
+function layout(){
+  const el=$('#mapfig');W=el.clientWidth;H=el.clientHeight;if(!W||!H)return false;
+  proj=d3.geoNaturalEarth1().fitExtent([[12,12],[W-12,H-12]],{type:'MultiPoint',coordinates:[[-100,-33],[150,-33],[-100,64],[150,64],[15,70],[15,-35]]});
+  gC.selectAll('path').attr('d',d3.geoPath(proj));
+  dpr=Math.min(2,window.devicePixelRatio||1);fx.width=Math.round(W*dpr);fx.height=Math.round(H*dpr);
+  return true;
+}
+function boxOf(b){
+  const [[a,c],[e,f]]=b,m=(a+e)/2;
+  const ps=[[a,c],[e,c],[a,f],[e,f],[m,f],[m,c]].map(p=>proj(p));
+  return [[d3.min(ps,p=>p[0]),d3.min(ps,p=>p[1])],[d3.max(ps,p=>p[0]),d3.max(ps,p=>p[1])]];
+}
+function fitT(b,maxk=12){
+  const [[x0,y0],[x1,y1]]=b;const k=Math.max(1,Math.min(maxk,0.86/Math.max((x1-x0)/W,(y1-y0)/H)));
+  return d3.zoomIdentity.translate(W/2,H/2).scale(k).translate(-(x0+x1)/2,-(y0+y1)/2);
+}
+function go(t,anim){(anim&&!reduce?svg.transition().duration(900).ease(d3.easeCubicInOut):svg).call(zoom.transform,t)}
+function setView(v,anim=true){st.view=v;pressed('#views',v);go(v==='world'?d3.zoomIdentity:fitT(boxOf(VIEWS[v])),anim)}
+
+function agg(){
+  const rel=D.docs.filter(d=>!st.sel||d.f===st.sel).map(d=>({d,s:docScore(d,st.p)})).filter(x=>x.s!=null);
+  const byC=d3.rollup(rel,v=>({n:v.length,o:new Set(v.map(x=>x.d.src)).size}),x=>x.d.cc||'?');
+  const abroad=rel.filter(x=>x.d.cc&&x.d.cc!==byId.get(x.d.f).cc);
+  const arcs=[...d3.rollup(abroad,v=>({n:v.length,m:d3.mean(v,x=>x.s)}),x=>x.d.cc,x=>x.d.f)].flatMap(([cc,m])=>[...m].map(([f,v])=>({cc,f,n:v.n,m:v.m})));
+  return {rel,byC,arcs};
+}
+function firmPos(){
+  const pos=new Map(),grow=Math.min(2.4,Math.sqrt(T.k));
+  for(const fs of d3.group(firms,f=>f.city).values()){
+    const c=pt(fs[0].lon,fs[0].lat),n=fs.length,R=n>1?(4+3.2*n)*grow:0;
+    fs.forEach((f,i)=>{const a=-Math.PI/2+i*2*Math.PI/n;pos.set(f.id,{x:c[0]+R*Math.cos(a),y:c[1]+R*Math.sin(a),cx:c[0],cy:c[1],a,n})});
+  }
+  return pos;
+}
+function render(){
+  cur=agg();
+  const max=d3.max([...cur.byC].filter(([k])=>k!=='?'),([,v])=>v.n)||1;
+  gC.selectAll('path.cty').style('fill',f=>{const k=isoCC.get(f.id),v=k&&cur.byC.get(k);return v?shade(0.2+0.8*Math.sqrt(v.n/max)):null}).classed('hot',f=>{const k=isoCC.get(f.id);return !!(k&&cur.byC.get(k))});
+  place();panel();buildParts();startFx();
+  const u=cur.byC.get('?');
+  $('#unplaced').textContent=u?`Not on the map: ${u.n} relevant article${u.n>1?'s':''} from ${u.o} outlet${u.o>1?'s':''} with no clear home country`:'';
+}
+function place(){
+  if(!cur||!proj)return;
+  const fp=firmPos();
+  const arcD=a=>{
+    const c=D.countries[a.cc],s=pt(c.lon,c.lat),e=fp.get(a.f);
+    const dx=e.x-s[0],dy=e.y-s[1],L=Math.hypot(dx,dy)||1;let nx=-dy/L,ny=dx/L;if(ny>0){nx=-nx;ny=-ny}
+    const k=0.2*L;return `M${s[0]},${s[1]}Q${(s[0]+e.x)/2+nx*k},${(s[1]+e.y)/2+ny*k} ${e.x},${e.y}`;
+  };
+  gArc.selectAll('path.base').data(cur.arcs,a=>a.cc+a.f).join('path').attr('class','base').attr('d',arcD).attr('stroke',a=>col(a.m)).attr('stroke-width',a=>3+2.4*Math.sqrt(a.n));
+  gArc.selectAll('path.core').data(cur.arcs,a=>a.cc+a.f).join('path').attr('class','core').attr('d',arcD).attr('stroke',a=>col(a.m)).attr('stroke-width',a=>0.7+0.35*Math.sqrt(a.n));
+  const anc=[...cur.byC].filter(([k])=>k!=='?').map(([k,v])=>({k,n:v.n,c:D.countries[k]}));
+  gAnc.selectAll('circle').data(anc,a=>a.k).join('circle').attr('class','anc').attr('r',a=>2+1.4*Math.sqrt(a.n))
+    .attr('cx',a=>pt(a.c.lon,a.c.lat)[0]).attr('cy',a=>pt(a.c.lon,a.c.lat)[1])
+    .on('mousemove',(e,a)=>tipCountry(e,a.k)).on('mouseleave',hide);
+  const showLab=T.k>=2.4,lab=new Map();
+  const g=gF.selectAll('g.firm').data(firms,f=>f.id).join(en=>{
+    const g=en.append('g').attr('class','firm').attr('tabindex',0).attr('role','button');
+    g.append('circle').attr('class','halo').attr('fill',f=>`url(#h-${f.id})`);g.append('line').attr('class','lead');g.append('circle').attr('class','ring');g.append('circle').attr('class','mk');
+    g.on('click',(e,f)=>{e.stopPropagation();select(st.sel===f.id?null:f.id)})
+     .on('keydown',(e,f)=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(f.id)}})
+     .on('mousemove',(e,f)=>tipFirm(e,f)).on('mouseleave',hide);
+    return g;
+  });
+  g.each(function(f){
+    const p=fp.get(f.id),c=cellOf(f,st.p),n=c?c.n:0,r=n?3.5+2.3*Math.sqrt(n):4,s=d3.select(this);
+    s.attr('transform',`translate(${p.x},${p.y})`).classed('dim',!!st.sel&&st.sel!==f.id).attr('aria-label',f.name);
+    s.select('.lead').attr('x1',0).attr('y1',0).attr('x2',p.cx-p.x).attr('y2',p.cy-p.y);
+    s.select('.mk').attr('r',r).style('fill',n>=3?col(c.m):'rgba(5,7,10,.35)').style('stroke',n?(n>=3?'#dfe8ee':col(c.m)):'#79808a')
+      .style('stroke-width',n>=3?1:2).style('stroke-dasharray',n?null:'2 2');
+    s.select('.ring').attr('r',r+4).style('opacity',st.sel===f.id?1:0);
+    const hc=n?col(c.m):'#6b747e';defs.select(`#h-${f.id}`).selectAll('stop').attr('stop-color',hc);s.select('.halo').attr('r',n>=3?r*3:n?r*2.2:0);
+    let anchor='start',dx=r+5,dy=4;const ca=Math.cos(p.a),sa=Math.sin(p.a);
+    if(p.n>1){if(ca<-0.3){anchor='end';dx=-(r+5)}else if(ca<=0.3){anchor='middle';dx=0;dy=sa<0?-(r+6):r+14}}
+    lab.set(f.id,{x:p.x+dx,y:p.y+dy,anchor,fill:n?tint(c.m):'#8f99a4',show:showLab||st.sel===f.id});
+  });
+  gL.selectAll('text.lbl').data(firms,f=>f.id).join('text').attr('class','lbl').text(f=>f.name)
+    .attr('x',f=>lab.get(f.id).x).attr('y',f=>lab.get(f.id).y).attr('text-anchor',f=>lab.get(f.id).anchor)
+    .style('fill',f=>lab.get(f.id).fill).style('display',f=>lab.get(f.id).show?null:'none');
+  declutter(fp);
+  if(st.sel)gF.selectAll('g.firm').filter(f=>f.id===st.sel).raise();
+}
+
+const fx=$('#fx'),ctx=fx.getContext('2d');
+let dpr=1,parts=[],pings=[],running=false,paused=false,onScreen=true;
+function buildParts(){
+  let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+  parts=cur.rel.filter(x=>x.d.cc).map(x=>{const dom=x.d.cc===byId.get(x.d.f).cc;
+    return {f:x.d.f,cc:x.d.cc,dom,c:col(x.s),dur:dom?4200+rnd()*3000:2800+rnd()*2200,ph:rnd(),pu:9}});
+}
+function startFx(){
+  const on=!reduce&&!paused&&onScreen&&!document.hidden&&parts.length>0;
+  if(on&&!running){running=true;requestAnimationFrame(frame)}
+  if(!on){running=false;ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,fx.width,fx.height)}
+}
+function frame(now){
+  if(!running)return;requestAnimationFrame(frame);
+  if(!cur||!proj||!W)return;
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);ctx.globalCompositeOperation='lighter';
+  const fp=firmPos(),geo=new Map();
+  const arc=(cc,fid)=>{const k=cc+fid;let v=geo.get(k);if(v)return v;
+    const o=D.countries[cc],s=pt(o.lon,o.lat),e=fp.get(fid),dx=e.x-s[0],dy=e.y-s[1],L=Math.hypot(dx,dy)||1;
+    let nx=-dy/L,ny=dx/L;if(ny>0){nx=-nx;ny=-ny}
+    v={s,e:[e.x,e.y],c:[(s[0]+e.x)/2+nx*0.2*L,(s[1]+e.y)/2+ny*0.2*L],L};geo.set(k,v);return v};
+  const at=(g,t)=>{const a=1-t;return [a*a*g.s[0]+2*a*t*g.c[0]+t*t*g.e[0],a*a*g.s[1]+2*a*t*g.c[1]+t*t*g.e[1]]};
+  for(const p of parts){
+    const cyc=(now/p.dur+p.ph)%1;
+    if(p.dom){if(cyc<p.pu&&pings.length<240)pings.push({f:p.f,c:p.c,t0:now,max:13});p.pu=cyc;continue}
+    const u=cyc/0.6;
+    if(u<=1){
+      const g=arc(p.cc,p.f),t=d3.easeSinInOut(u),dt=2.6/Math.max(60,g.L*1.1);
+      for(let i=12;i>=0;i--){const ti=t-i*dt;if(ti<0)continue;const q=at(g,ti);ctx.globalAlpha=0.5*(1-i/13);ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(q[0],q[1],2.4*(1-i/15),0,6.283);ctx.fill()}
+      const h=at(g,t);ctx.globalAlpha=0.32;ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(h[0],h[1],7,0,6.283);ctx.fill();
+      ctx.globalAlpha=0.9;ctx.fillStyle='#f4f8fb';ctx.beginPath();ctx.arc(h[0],h[1],1.3,0,6.283);ctx.fill();
+    }else if(p.pu<=1&&pings.length<240)pings.push({f:p.f,c:p.c,t0:now,max:20});
+    p.pu=u;
+  }
+  pings=pings.filter(q=>now-q.t0<1200);
+  ctx.lineWidth=1.6;
+  for(const q of pings){const k=(now-q.t0)/1200,e=fp.get(q.f);ctx.globalAlpha=0.75*(1-k);ctx.strokeStyle=q.c;ctx.beginPath();ctx.arc(e.x,e.y,5+k*q.max,0,6.283);ctx.stroke()}
+  ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
+}
+new IntersectionObserver(es=>{onScreen=es[0].isIntersecting;startFx()}).observe($('#mapfig'));
+document.addEventListener('visibilitychange',()=>startFx());
+function declutter(fp){
+  const items=[];
+  gL.selectAll('text.lbl').each(function(f){
+    const t=this;if(t.style.display==='none')return;
+    const b=t.getBBox(),c=cellOf(f,st.p);
+    items.push({t,x0:b.x-2,y0:b.y-1,x1:b.x+b.width+2,y1:b.y+b.height+1,w:st.sel===f.id?1e9:(c?c.n:0)});
+  });
+  items.sort((a,b)=>b.w-a.w);const kept=[];
+  for(const it of items){
+    if(kept.some(k=>it.x0<k.x1&&it.x1>k.x0&&it.y0<k.y1&&it.y1>k.y0))it.t.style.display='none';else kept.push(it);
+  }
+}
+const tip=$('#tip');
+function showTip(e,html){
+  tip.innerHTML=html;const r=$('#mapfig').getBoundingClientRect();
+  let x=e.clientX-r.left+14,y=e.clientY-r.top+14;const tw=tip.offsetWidth,th=tip.offsetHeight;
+  if(x+tw>r.width-8)x=e.clientX-r.left-tw-14;if(y+th>r.height-8)y=e.clientY-r.top-th-14;
+  tip.style.transform=`translate(${Math.max(4,x)}px,${Math.max(4,y)}px)`;tip.style.opacity=1;
+}
+function hide(){tip.style.opacity=0}
+function tipFirm(e,f){
+  const c=cellOf(f,st.p);
+  const t=!c||!c.n?'No relevant article: a gap, not a neutral reading'
+    :c.n<3?`${sc(c.m)} from ${c.n} relevant article${c.n>1?'s':''}: Insufficient`
+    :`${sc(c.m)} from ${c.n} relevant articles${c.o?`, ${c.o} outlets`:''}`;
+  showTip(e,`<b>${esc(f.name)}</b><br><span>${esc(f.city)} · ${PN[st.p]} news</span><br>${t}`);
+}
+function tipCountry(e,k,name){
+  if(!cur)return;const v=k&&cur.byC.get(k),nm=k?D.countries[k].name:name;
+  showTip(e,`<b>${esc(nm)}</b><br>${v?`${v.n} relevant article${v.n>1?'s':''} from ${v.o} outlet${v.o>1?'s':''} based here`:'<span>No relevant articles from outlets based here</span>'}${st.sel?`<br><span>about ${esc(byId.get(st.sel).name)}</span>`:''}`);
+}
+
+function panel(){
+  const el=$('#panel');
+  if(!st.sel){
+    const rows=[...cur.byC].filter(([k])=>k!=='?').sort((a,b)=>b[1].n-a[1].n).slice(0,10),max=d3.max(rows,r=>r[1].n)||1;
+    el.innerHTML=`<h3>Where the relevant articles came from</h3><p class="sub">${cur.rel.length} articles relevant to ${st.p==='A'?'E, S or G':PN[st.p]+' conduct'}, all firms, by the outlet’s country.</p>
+      <div class="bars">${rows.map(([k,v])=>`<div class="br"><span>${esc(D.countries[k].name)}</span><span class="tr"><i style="width:${(100*v.n/max).toFixed(1)}%"></i></span><b>${v.n}</b></div>`).join('')}</div>
+      <p class="sub">Pick a firm on the map or in the Firm list to see its readings and every article behind them.</p>`;
+    return;
+  }
+  const f=byId.get(st.sel),C=f.cells,fy=['rE','rS','rG'].map(k=>C[k]&&C[k].fy).find(Boolean);
+  const docs=D.docs.filter(d=>d.f===f.id).map(d=>({d,s:docScore(d,st.p)})).sort((a,b)=>(b.s!=null)-(a.s!=null)||(a.s??0)-(b.s??0));
+  const link=d=>/^https?:\/\//.test(d.u)?`<a href="${esc(d.u)}" target="_blank" rel="noopener noreferrer">${esc(d.src)}</a>`:esc(d.src);
+  el.innerHTML=`<button class="back" id="back">← All firms</button><h3>${esc(f.name)}</h3><p class="sub">${esc(f.city)}, ${esc(D.countries[f.cc].name)}</p>
+    <table class="mini"><thead><tr><th></th><th>News</th><th>Reports${fy?' FY'+esc(fy):''}</th></tr></thead><tbody>
+    ${['E','S','G'].map(k=>`<tr><th>${k}</th><td>${dotHTML(C['n'+k])}</td><td>${dotHTML(C['r'+k])}</td></tr>`).join('')}</tbody></table>
+    ${f.id==='EU08'?'<p class="note">Environmental news is on Watch after the five checks; social and governance news are Insufficient. <a href="#case">See the case</a></p>':''}
+    <h4>${docs.length} article${docs.length===1?'':'s'} scored</h4>
+    <ul class="arts">${docs.map(({d,s})=>`<li class="${s==null?'off':''}">${link(d)}<span class="lg">${esc(d.lang)}</span><span class="chips">${['E','S','G'].filter(k=>d.p[k]&&d.p[k][0]===1&&d.p[k][1]!=null).map(k=>`<span class="chip" style="--c:${col(d.p[k][1])}">${k} ${sc(d.p[k][1])}</span>`).join('')||'<span class="nr">not relevant to any pillar</span>'}</span></li>`).join('')}</ul>`;
+  $('#back').onclick=()=>select(null);
+}
+function select(id){
+  st.sel=id||null;$('#firmsel').value=st.sel||'';render();
+  if(!st.sel){setView(st.view==='firm'?'world':st.view);return}
+  const f=byId.get(st.sel),pts=[[f.lon,f.lat],...cur.arcs.map(a=>[D.countries[a.cc].lon,D.countries[a.cc].lat])];
+  const b=[[d3.min(pts,p=>p[0])-5,d3.min(pts,p=>p[1])-4],[d3.max(pts,p=>p[0])+5,d3.max(pts,p=>p[1])+4]];
+  st.view='firm';pressed('#views',null);go(fitT(boxOf(b),7),true);
+}
+
+function table(){
+  const ord={country:(a,b)=>a.id.localeCompare(b.id),e:(a,b)=>((a.cells.nE||{}).m??9)-((b.cells.nE||{}).m??9),cov:(a,b)=>counts.get(b.id).n-counts.get(a.id).n};
+  const rows=[...firms].sort(ord[st.sort]);
+  $('#grid tbody').innerHTML=rows.map(f=>{
+    const c=counts.get(f.id);
+    return `<tr tabindex="0" data-id="${f.id}"><td><span class="fn">${esc(f.name)}</span><span class="cc">${f.cc}</span></td>
+      ${['nE','nS','nG'].map((k,i)=>`<td${i?'':' class="sep"'}>${dotHTML(f.cells[k],f.id==='EU08'&&k==='nE'?' <span class="tag">Watch</span>':'')}</td>`).join('')}
+      ${['rE','rS','rG'].map((k,i)=>`<td${i?'':' class="sep"'}>${dotHTML(f.cells[k])}</td>`).join('')}
+      <td class="sep">${c.n}${c.n?` <span class="n">${c.o} outlet${c.o>1?'s':''}</span>`:''}</td></tr>`;
+  }).join('');
+}
+function openFirm(id){document.getElementById('stage').scrollIntoView({behavior:reduce?'auto':'smooth'});select(id)}
+
+function caseDots(){
+  const groups=[['claim','UK claim by Ugandan farmers over the East African Crude Oil Pipeline',0],['build','Pipeline construction progress',0],['solar','Solar divestment in Europe',0],['canada','Canadian pipeline items, likely unrelated',1],['oryx','Oryx fund filing, wrong firm',1]];
+  const of={'africaleader.com':'claim','africanews.com':'claim','sierraleonetimes.com':'claim','aol.co.uk':'claim','modernghana.com':'claim','allafrica.com':'claim','nigeriasun.com':'claim','bignewsnetwork.com':'claim','enr.com':'build','finanznachrichten.de':'solar','rigzone.com':'solar','therecord.com':'canada','niagarafallsreview.ca':'canada','investegate.co.uk':'oryx'};
+  const docs=D.docs.filter(d=>d.f==='EU08'&&d.p.E&&d.p.E[0]===1);
+  $('#dots').innerHTML=groups.map(([k,lab,x])=>{
+    const ds=docs.filter(d=>of[d.src]===k);
+    return `<div class="gr${x?' ex':''}"><div class="gl">${esc(lab)}<span class="n">${ds.length}</span></div><div class="dots">${ds.map(d=>`<i class="${x?'x':''}" style="--c:${col(d.p.E[1])}" title="${esc(d.src)}: ${fmt(d.p.E[1])}"></i>`).join('')}</div></div>`;
+  }).join('');
+}
+
+document.querySelectorAll('#sens .mk').forEach(m=>{const v=+m.dataset.m;m.style.left=((v+1)*100).toFixed(1)+'%';m.style.setProperty('--c',col(v))});
+document.querySelectorAll('#pillars button').forEach(b=>b.onclick=()=>{st.p=b.dataset.v;pressed('#pillars',st.p);if(D)render()});
+document.querySelectorAll('#views button').forEach(b=>b.onclick=()=>{if(!proj)return;if(st.sel){st.sel=null;$('#firmsel').value='';render()}setView(b.dataset.v)});
+document.querySelectorAll('#sorts button').forEach(b=>b.onclick=()=>{st.sort=b.dataset.v;pressed('#sorts',st.sort);if(D)table()});
+$('#motion').onclick=e=>{paused=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',String(paused));e.currentTarget.textContent=paused?'Play motion':'Pause motion';startFx()};
+$('#grid tbody').addEventListener('click',e=>{const tr=e.target.closest('tr');if(tr)openFirm(tr.dataset.id)});
+$('#grid tbody').addEventListener('keydown',e=>{const tr=e.target.closest('tr');if(tr&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openFirm(tr.dataset.id)}});
+$('#firmsel').onchange=e=>select(e.target.value||null);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&st.sel)select(null)});
+
+async function getJSON(url,onp){
+  const r=await fetch(url);if(!r.ok)throw new Error(url+' returned '+r.status);
+  if(!r.body||!r.body.getReader)return r.json();
+  const rd=r.body.getReader(),parts=[];let n=0;
+  for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;onp(n)}
+  const all=new Uint8Array(n);let o=0;for(const p of parts){all.set(p,o);o+=p.length}
+  return JSON.parse(new TextDecoder().decode(all));
+}
+const got=[0,0],load=$('#load');
+const upd=()=>{load.textContent=`Loading map data… ${Math.round((got[0]+got[1])/1024)} KB`};
+Promise.all([getJSON('gleam_data.json',n=>{got[0]=n;upd()}),getJSON('world-50m.json',n=>{got[1]=n;upd()})]).then(([d,w])=>{
+  D=d;firms=d.firms;byId=new Map(firms.map(f=>[f.id,f]));
+  isoCC=new Map(Object.entries(d.countries).map(([k,v])=>[v.iso,k]));
+  for(const f of firms){const ds=d.docs.filter(x=>x.f===f.id);counts.set(f.id,{n:ds.length,o:new Set(ds.map(x=>x.src)).size})}
+  const feats=topojson.feature(w,w.objects.countries).features.filter(f=>f.id!=='010');
+  gC.append('path').attr('class','sphere').datum({type:'Sphere'});gC.append('path').attr('class','grat').datum(d3.geoGraticule10());
+  defs.selectAll('radialGradient.h').data(firms).join('radialGradient').attr('class','h').attr('id',f=>'h-'+f.id).html('<stop offset="0" stop-opacity=".55"/><stop offset=".45" stop-opacity=".18"/><stop offset="1" stop-opacity="0"/>');
+  gC.selectAll('path.cty').data(feats).join('path').attr('class','cty')
+    .on('mousemove',(e,f)=>tipCountry(e,isoCC.get(f.id),f.properties.name)).on('mouseleave',hide);
+  load.remove();
+  $('#firmsel').innerHTML='<option value="">All firms</option>'+firms.map(f=>`<option value="${f.id}">${esc(f.name)}</option>`).join('');
+  table();caseDots();
+  if(layout()){render();setView(W<560?'europe':'world',false)}
+  const ro=new ResizeObserver(()=>{if(layout()){if(st.view==='firm'){select(st.sel)}else{setView(st.view,false)}}});
+  ro.observe($('#mapfig'));
+}).catch(err=>{load.textContent='The map data did not load ('+err.message+'). The tables below still work once the page is reloaded.'});
+}
+</script>
+</body>
+</html>
